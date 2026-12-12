@@ -44,12 +44,13 @@ import os
 from typing import Annotated, Literal, get_args
 
 from fastapi import FastAPI, Header, HTTPException, Query, Response
+from fastapi.responses import HTMLResponse
 from pydantic import BaseModel, Field, StringConstraints, field_validator
 
 app = FastAPI(
     title="Campus Placement Portal API",
     description="Placement portal: students, jobs and applications",
-    version="4.6",
+    version="5.6",
 )
 
 # =====================================================================
@@ -550,6 +551,61 @@ def build_job_out(job: dict) -> dict:
 #   4. update data and save
 #   5. reply with status code and data
 # =====================================================================
+
+# ---------- 0. Home page (team details, not part of the API) ----------
+TEAM_NAME = "Team Py-oneers"
+TEAM_MEMBERS = [
+    ("Tanush Juturu", "BC2026118"),
+    ("Aditya S Uranakar", "BC2026008"),
+    ("Srinivas", "BC2026114"),
+    ("Darisipudi Krishna Kaushik", "BC2026032"),
+    ("Dhruva Gururaja Rao", "IC2026014"),
+    ("Pushkar Peshwe", "BC2026079"),
+]
+
+HOME_PAGE_STYLE = """
+body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;
+background-color:#0b1511;background-image:linear-gradient(#12241c 1px,transparent 1px),
+linear-gradient(90deg,#12241c 1px,transparent 1px);background-size:32px 32px;
+font-family:Consolas,Menlo,"Courier New",monospace;color:#d6ffe9}
+.win{width:min(640px,92vw);margin:24px;background:#0f1d17;border:1px solid #2f5a47;border-radius:10px;overflow:hidden}
+.bar{display:flex;gap:7px;padding:10px 14px;background:#13251c;border-bottom:1px solid #2f5a47}
+.dot{width:11px;height:11px;border-radius:50%;background:#2f5a47}
+.body{padding:22px 26px 26px}
+.prompt{color:#5cf2b0;margin:0 0 6px}
+h1{font-size:26px;margin:0 0 4px;color:#5cf2b0}
+.sub{color:#9fb8ab;margin:0 0 20px}
+.card{background:#13251c;border:1px solid #2f5a47;border-radius:8px;padding:6px 16px;margin:8px 0 20px}
+.row{display:flex;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid #1f3a2e}
+.row:last-child{border-bottom:none}
+.roll{color:#9fb8ab}
+a{color:#5cf2b0}
+"""
+
+
+def build_home_page() -> str:
+    """Build the home page HTML from the team name and member list."""
+    rows = "".join(
+        '<div class="row"><span>' + name + '</span><span class="roll">' + roll + "</span></div>"
+        for name, roll in TEAM_MEMBERS
+    )
+    return (
+        "<!DOCTYPE html><html><head><meta charset='utf-8'><title>" + TEAM_NAME + "</title>"
+        "<meta name='viewport' content='width=device-width, initial-scale=1'>"
+        "<style>" + HOME_PAGE_STYLE + "</style></head><body><div class='win'>"
+        "<div class='bar'><span class='dot'></span><span class='dot'></span><span class='dot'></span></div>"
+        "<div class='body'><p class='prompt'>$ whoami</p><h1>~/" + TEAM_NAME + "</h1>"
+        "<p class='sub'>Campus Placement Portal API | Python Project 2026</p>"
+        "<p class='prompt'>$ cat members.txt</p><div class='card'>" + rows + "</div>"
+        "<p class='prompt'>$ open docs</p><p><a href='/docs'>/docs</a> - try the endpoints</p>"
+        "</div></div></body></html>"
+    )
+
+
+@app.get("/", response_class=HTMLResponse, include_in_schema=False)
+def home():
+    return build_home_page()
+
 
 # ---------- 1. Health check (no role needed) ----------
 @app.get("/health", response_model=HealthOut, tags=["system"], summary="Is the server alive?")

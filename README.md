@@ -22,10 +22,32 @@ A course project showing how university campus placements work. It includes:
 
 ## Setup & Run
 
+### 1. Create and activate a virtual environment
+
+A virtual environment keeps this project's packages separate from the rest of your computer.
+
+```bash
+python -m venv .venv
+```
+
+Activate it:
+
+| System | Command |
+| --- | --- |
+| Windows (Command Prompt) | `.venv\Scripts\activate` |
+| Windows (PowerShell) | `.venv\Scripts\Activate.ps1` |
+| macOS / Linux | `source .venv/bin/activate` |
+
+When it is active, `(.venv)` appears at the start of your terminal line. If PowerShell blocks the script, run `Set-ExecutionPolicy -Scope Process RemoteSigned` and try again.
+
+### 2. Install the dependencies and start the server
+
 ```bash
 pip install -r requirements.txt
 uvicorn main:app --reload
 ```
+
+To leave the virtual environment when you are done, run `deactivate`. Next time, activate it again (step 1) before starting the server.
 
 Once running, open **http://127.0.0.1:8000/docs** to try out the endpoints.
 
@@ -64,7 +86,7 @@ Public endpoints (`GET /health`, `GET /companies`, `GET /jobs`, `GET /jobs/{id}`
 
 ## Testing
 
-The test script needs a clean start: stop the server, delete `students.json`, `companies.json`, `jobs.json` and `applications.json`, then start the server again. After that, run the test script in another terminal:
+Start the server on a clean state, then run the test script in another terminal:
 
 ```bash
 python check_placement.py
@@ -74,5 +96,5 @@ python check_placement.py
 
 - `main.py` — FastAPI app, Pydantic models, business rules, and JSON persistence
 - `check_placement.py` — automated test checklist
-- `requirements.txt` — dependencies (all pinned)
-- `.gitignore` — keeps the generated JSON data files and caches out of git
+- `requirements.txt` — dependencies
+- `.venv/` — virtual environment (created by you, ignored by Git)
