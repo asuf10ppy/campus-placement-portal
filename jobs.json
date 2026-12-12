@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "company_id": 1,
+    "title": "Software Development Engineer",
+    "package": 1800000,
+    "min_cgpa": 8.0,
+    "allowed_branches": [
+      "CSE",
+      "ECE"
+    ],
+    "openings": 3,
+    "deadline": "2026-12-31",
+    "status": "open"
+  },
+  {
+    "id": 2,
+    "company_id": 1,
+    "title": "Data Scientist",
+    "package": 2200000,
+    "min_cgpa": 8.5,
+    "allowed_branches": [
+      "CSE"
+    ],
+    "openings": 1,
+    "deadline": "2027-01-15",
+    "status": "open"
+  },
+  {
+    "id": 3,
+    "company_id": 2,
+    "title": "Hardware Systems Engineer",
+    "package": 1200000,
+    "min_cgpa": 7.0,
+    "allowed_branches": [
+      "ECE",
+      "EE"
+    ],
+    "openings": 2,
+    "deadline": "2027-02-28",
+    "status": "open"
+  },
+  {
+    "id": 4,
+    "company_id": 3,
+    "title": "Mechanical Design Specialist",
+    "package": 900000,
+    "min_cgpa": 6.0,
+    "allowed_branches": [
+      "ME",
+      "CE"
+    ],
+    "openings": 4,
+    "deadline": "2027-03-31",
+    "status": "open"
+  }
+]

@@ -1,0 +1,17 @@
+[
+  {
+    "id": 1,
+    "name": "TechCorp",
+    "sector": "Software"
+  },
+  {
+    "id": 2,
+    "name": "ElectroWave",
+    "sector": "Electronics"
+  },
+  {
+    "id": 3,
+    "name": "AutoMotors",
+    "sector": "Automobile"
+  }
+]

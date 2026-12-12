@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1,
+    "roll_no": "2026CSE001",
+    "name": "Aarav Sharma",
+    "email": "aarav@example.com",
+    "branch": "CSE",
+    "cgpa": 9.1,
+    "placed": false
+  },
+  {
+    "id": 2,
+    "roll_no": "2026ECE002",
+    "name": "Diya Patel",
+    "email": "diya@example.com",
+    "branch": "ECE",
+    "cgpa": 8.4,
+    "placed": false
+  },
+  {
+    "id": 3,
+    "roll_no": "2026ME003",
+    "name": "Rohan Verma",
+    "email": "rohan@example.com",
+    "branch": "ME",
+    "cgpa": 7.2,
+    "placed": false
+  },
+  {
+    "id": 4,
+    "roll_no": "2026CE004",
+    "name": "Ananya Iyer",
+    "email": "ananya@example.com",
+    "branch": "CE",
+    "cgpa": 6.2,
+    "placed": false
+  },
+  {
+    "id": 5,
+    "roll_no": "2026EE005",
+    "name": "Kabir Singh",
+    "email": "kabir@example.com",
+    "branch": "EE",
+    "cgpa": 7.9,
+    "placed": false
+  }
+]

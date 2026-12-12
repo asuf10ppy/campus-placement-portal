@@ -64,7 +64,7 @@ Public endpoints (`GET /health`, `GET /companies`, `GET /jobs`, `GET /jobs/{id}`
 
 ## Testing
 
-Start the server on a clean state, then run the test script in another terminal:
+The test script needs a clean start: stop the server, delete `students.json`, `companies.json`, `jobs.json` and `applications.json`, then start the server again. After that, run the test script in another terminal:
 
 ```bash
 python check_placement.py
@@ -74,4 +74,5 @@ python check_placement.py
 
 - `main.py` — FastAPI app, Pydantic models, business rules, and JSON persistence
 - `check_placement.py` — automated test checklist
-- `requirements.txt` — dependencies
+- `requirements.txt` — dependencies (all pinned)
+- `.gitignore` — keeps the generated JSON data files and caches out of git

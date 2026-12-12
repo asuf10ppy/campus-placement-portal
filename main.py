@@ -4,7 +4,7 @@ Made by: Py-oneers
                     Tanush Juturu       BC2026118
                     Aditya S Uranakar   BC2026008
                     SRINIVAS            BC2026114
-                    Darisipudi Kasuhik  BC2026032
+                    Darisipudi Krishna Kaushik BC2026032
                     Dhruva Gururaja Rao IC2026014
                     Pushkar Peshwe      BC2026079
 Course: Python Project 2026
@@ -425,10 +425,10 @@ def parse_positive_int_header(value: str | None, header_name: str) -> int:
     """Read a header as a positive integer, or stop with 401 if it is missing or invalid."""
     if value is None:
         raise HTTPException(status_code=401, detail=f"Missing required header {header_name}")
-    try:
-        parsed_value = int(value)
-    except ValueError:
-        raise HTTPException(status_code=401, detail=f"{header_name} must be an integer")
+    cleaned = value.strip()
+    if not cleaned.isascii() or not cleaned.isdigit():
+        raise HTTPException(status_code=401, detail=f"{header_name} must be a positive integer")
+    parsed_value = int(cleaned)
     if parsed_value <= 0:
         raise HTTPException(status_code=401, detail=f"{header_name} must be a positive integer")
     return parsed_value
@@ -728,13 +728,13 @@ def apply_job(body: ApplicationIn, today: TodayOverride = None, x_role: RoleHead
 
     student = find_student(body.student_id)
     job = find_job(body.job_id)
+    current_date = today_from_param(today)
 
     # R1. Job must not be closed
     if job["status"] == "closed":
         raise HTTPException(status_code=409, detail="This job is closed for applications")
 
     # R2. Deadline check
-    current_date = today_from_param(today)
     if current_date > date.fromisoformat(job["deadline"]):
         raise HTTPException(status_code=409, detail="The application deadline for this job has passed")
 
@@ -788,6 +788,7 @@ def list_applications(
     company_job_ids = None
     if role == "recruiter":
         caller_company_id = get_company_id_header(x_company_id)
+        find_company(caller_company_id)
         company_job_ids = {job["id"] for job in jobs if job["company_id"] == caller_company_id}
 
     return [
